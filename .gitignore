@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Local user database, TTS cache & uploaded media (auto-created on first run)
+data/typechi_local.db
+data/typechi_local.db-*
+data/media/*
+!data/media/.gitkeep
+data/tts_cache/*
+!data/tts_cache/.gitkeep
+
+# Local Obsidian vault notes
+Documentação — Kouyu.md
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+*.log

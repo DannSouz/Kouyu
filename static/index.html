@@ -1,0 +1,1293 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kouyu — Mandarim do Zero (HSK 1 · Falar, Ouvir & 4 Tons)</title>
+  <link rel="icon" type="image/png" href="/static/Kouyu_icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <!-- Sticky Top Header -->
+  <header class="top-header no-print">
+    <div class="header-inner">
+      <a href="#explore" class="brand" id="brand-link">
+        <span class="brand-icon" aria-hidden="true">
+          <span style="font-family:var(--font-zh);font-size:17px;font-weight:700;line-height:1">汉</span>
+        </span>
+        <span class="brand-wordmark"><span>Type</span><span class="brand-accent">Chi</span></span>
+        <span class="brand-local-badge">HSK 1</span>
+      </a>
+
+      <nav class="header-nav" aria-label="Principal">
+        <button class="nav-link active" data-route="explore" data-i18n="nav_explore">Trilha HSK</button>
+        <button class="nav-link" data-route="tones" data-i18n="nav_tones">4 Tons</button>
+        <button class="nav-link" data-route="wordbook" data-i18n="nav_wordbook">Vocabulário</button>
+        <button class="nav-link" data-route="grammar" data-i18n="nav_grammar">Gramática</button>
+        <button class="nav-link" data-route="quizzes" data-i18n="nav_quizzes">Quizzes</button>
+        <button class="nav-link" data-route="exam" data-i18n="nav_exam">Simulado</button>
+        <button class="nav-link" data-route="stats" data-i18n="nav_stats">Progresso</button>
+      </nav>
+
+      <div class="header-actions">
+        <select id="lang-select" class="lang-select" title="Idioma da interface">
+          <option value="pt">PT-BR</option>
+          <option value="en">EN</option>
+        </select>
+        <button id="btn-start-quick" class="btn-primary-pill" data-i18n="btn_add_video">+ Nova aula</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main SPA View Container -->
+  <main class="main-container" id="app-root">
+    <!-- ==================== EXPLORE / HSK 1 HUB VIEW (HSK Simulator Layout) ==================== -->
+    <section id="view-explore" class="view active">
+      <div class="nv-wrap">
+        <!-- Breadcrumb -->
+        <nav class="nv-breadcrumb" aria-label="Breadcrumb">
+          <span>Kouyu</span>
+          <span class="bc-sep">›</span>
+          <span class="bc-current">HSK 1</span>
+        </nav>
+
+        <!-- Editorial Hero with Stats & Watermark -->
+        <header class="nv-hero">
+          <div class="nv-hero-main">
+            <div class="nv-eyebrow" data-i18n="hero_eyebrow">NÍVEL HSK · TRILHA DO ZERO + SIMULADOR OFICIAL</div>
+            <h1 class="nv-title" data-i18n="hero_title_1">HSK1 em português</h1>
+            <p class="nv-desc" data-i18n="hero_sub">
+              O HSK1 é o primeiro nível oficial de chinês mandarim. Ideal para começar do zero: ouça e fale com Shadowing, domine os 4 tons, estude vocabulário com áudio nativo, gramática visual e simulados de 0 a 200.
+            </p>
+            <div class="nv-stats">
+              <div class="nv-stat-item">
+                <span class="nv-stat-num" id="home-vocab-count">366</span>
+                <span class="nv-stat-label">palavras</span>
+              </div>
+              <div class="nv-stat-item">
+                <span class="nv-stat-num" id="home-grammar-count">171</span>
+                <span class="nv-stat-label">notas gramaticais</span>
+              </div>
+              <div class="nv-stat-item">
+                <span class="nv-stat-num" id="home-exam-count">40</span>
+                <span class="nv-stat-label">modelos de exame</span>
+              </div>
+              <div class="nv-stat-item">
+                <span class="nv-stat-num">12</span>
+                <span class="nv-stat-label">lições de fala</span>
+              </div>
+            </div>
+          </div>
+          <div class="nv-deco" aria-hidden="true">HSK1</div>
+        </header>
+
+        <!-- Daily Stats Compact Strip -->
+        <div class="stats-pill-bar" id="explore-stats-bar" style="margin-bottom:26px">
+          <span class="stats-dot"></span>
+          <span id="explore-stats-text">Prática de hoje: 0 frases praticadas</span>
+        </div>
+
+        <!-- CONTEÚDO: Illustrated Hub Cards Grid (Exact HSK Simulator Pattern) -->
+        <div class="nv-sec-label">Conteúdo</div>
+        <div class="accesos-grid">
+          <button type="button" class="acceso-card" id="card-go-lessons">
+            <div class="acceso-icon-wrap">
+              <div class="acceso-art-speech">
+                <span>你好</span>
+                <small>nǐ hǎo 🎙</small>
+              </div>
+            </div>
+            <div class="acceso-titulo">Lições &amp; Shadowing</div>
+            <div class="acceso-desc">12 lições guiadas do zero para ouvir devagar, falar em voz alta e praticar no seu ritmo.</div>
+            <span class="acceso-arrow">Ir às lições →</span>
+          </button>
+
+          <button type="button" class="acceso-card" data-jump-route="wordbook" data-wb-tab="hsk1">
+            <div class="acceso-icon-wrap">
+              <div class="acceso-art-cards">
+                <div class="art-card-back">你</div>
+                <div class="art-card-front">好</div>
+              </div>
+            </div>
+            <div class="acceso-titulo">Vocabulário</div>
+            <div class="acceso-desc">Mais de 300 palavras do HSK1 com pronúncia nativa MP3, ordem dos traços animada e prática de desenho.</div>
+            <span class="acceso-arrow">Ver vocabulário →</span>
+          </button>
+
+          <button type="button" class="acceso-card" data-jump-route="grammar">
+            <div class="acceso-icon-wrap">
+              <div class="acceso-art-bubble">我<span>是</span>学生</div>
+            </div>
+            <div class="acceso-titulo">Gramática</div>
+            <div class="acceso-desc">171 partículas e estruturas gramaticais do HSK1 explicadas em português com exemplos com áudio.</div>
+            <span class="acceso-arrow">Ver gramática →</span>
+          </button>
+
+          <button type="button" class="acceso-card" data-jump-route="wordbook" data-wb-tab="mine">
+            <div class="acceso-icon-wrap">
+              <div class="acceso-art-srs">
+                <div class="art-srs-top">学</div>
+                <div class="art-srs-bot">习</div>
+              </div>
+            </div>
+            <div class="acceso-titulo">Flashcards SRS</div>
+            <div class="acceso-desc">Cartões de memória com repetição espaçada e áudio nativo zh-CN para fixar o vocabulário HSK1.</div>
+            <span class="acceso-arrow">Ver flashcards →</span>
+          </button>
+
+          <button type="button" class="acceso-card" data-jump-route="exam">
+            <div class="acceso-icon-wrap">
+              <div class="acceso-art-exam">
+                <span class="art-exam-score">120+</span>
+                <small>HSK 1</small>
+              </div>
+            </div>
+            <div class="acceso-titulo">Simulador de exame</div>
+            <div class="acceso-desc">20 modelos no formato HSK 3.0 + 20 no formato HSK 2.0 (40 simulados) com áudio nativo e nota de 0 a 200.</div>
+            <span class="acceso-arrow">Ir ao simulador →</span>
+          </button>
+
+          <button type="button" class="acceso-card" data-jump-route="tones">
+            <div class="acceso-icon-wrap">
+              <div class="acceso-art-tones">
+                <span class="tone-1">mā</span>
+                <span class="tone-2">má</span>
+                <span class="tone-3">mǎ</span>
+                <span class="tone-4">mà</span>
+              </div>
+            </div>
+            <div class="acceso-titulo">4 Tons &amp; Sons</div>
+            <div class="acceso-desc">Laboratório clicável para dominar os 4 tons do mandarim, quiz de ouvido e sons do Pinyin.</div>
+            <span class="acceso-arrow">Abrir laboratório →</span>
+          </button>
+
+          <button type="button" class="acceso-card" data-jump-route="quizzes">
+            <div class="acceso-icon-wrap">
+              <div class="acceso-art-exam" style="border-color:#c8a000;background:#fbf4d9">
+                <span class="art-exam-score" style="color:#8a6d00">6 Modos</span>
+                <small>QUIZZES</small>
+              </div>
+            </div>
+            <div class="acceso-titulo">Central de Quizzes</div>
+            <div class="acceso-desc">Quiz padrão, Pinyin, Escuta (áudio MP3), Quiz de Erros, Quiz SRS e Quiz de Gramática.</div>
+            <span class="acceso-arrow">Praticar quizzes →</span>
+          </button>
+
+          <button type="button" class="acceso-card" data-jump-route="stats">
+            <div class="acceso-icon-wrap">
+              <div class="acceso-art-exam" style="border-color:#2d7a4f;background:#e7f3ec">
+                <span class="art-exam-score" style="color:#1f5c3a">📊</span>
+                <small>STATS</small>
+              </div>
+            </div>
+            <div class="acceso-titulo">Progresso &amp; Resultados</div>
+            <div class="acceso-desc">Acompanhe sua precisão, palavras dominadas, lições concluídas e histórico completo dos simulados.</div>
+            <span class="acceso-arrow">Ver estatísticas →</span>
+          </button>
+        </div>
+
+        <!-- AMOSTRA DE VOCABULÁRIO (Clickable Chips with Instant Audio) -->
+        <div class="nv-sec-row">
+          <div class="nv-sec-label">Amostra de vocabulário <span class="nv-sec-hint">(clique para ouvir)</span></div>
+          <button type="button" class="btn-link-green" data-jump-route="wordbook" data-wb-tab="hsk1">Ver todas as palavras →</button>
+        </div>
+        <div class="vocab-muestra" id="home-vocab-sample"></div>
+
+        <!-- AMOSTRA DE GRAMÁTICA (Clickable Chips) -->
+        <div class="nv-sec-row">
+          <div class="nv-sec-label">Amostra de gramática</div>
+          <button type="button" class="btn-link-green" data-jump-route="grammar">Ver todas as 171 notas gramaticais →</button>
+        </div>
+        <div class="vocab-muestra" id="home-grammar-sample"></div>
+
+        <!-- TRILHA DE LIÇÕES & VÍDEOS (Shadowing HSK 1) -->
+        <div id="home-lessons-anchor" class="nv-sec-row" style="margin-top:32px">
+          <div class="nv-sec-label">Trilha de Lições HSK 1 &amp; Vídeos Lentos (<span id="video-count-num">0</span>)</div>
+          <button class="btn-outline-sm" id="btn-inline-add">+ <span data-i18n="import_yt_short">Importar YouTube / Criar roteiro</span></button>
+        </div>
+
+        <div class="explore-controls card">
+          <div class="search-row">
+            <div class="search-input-wrap">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              <input type="text" id="explore-search" placeholder="Buscar lição ou vídeo (ex: tons, saudações, café, números)..." />
+            </div>
+            <div class="sort-pills" id="sort-pills">
+              <button class="pill active" data-sort="newest" data-i18n="sort_newest">Ordem da Trilha</button>
+              <button class="pill" data-sort="shortest" data-i18n="sort_shortest">Mais curtas</button>
+            </div>
+          </div>
+
+          <div class="filter-row">
+            <div class="pill-group" id="level-pills">
+              <button class="pill active" data-level="all" data-i18n="lvl_all">Todos</button>
+              <button class="pill" data-level="HSK 1">HSK 1 🌱</button>
+              <button class="pill" data-level="HSK 1-2">HSK 1–2</button>
+              <button class="pill" data-level="HSK 2+">HSK 2+</button>
+            </div>
+          </div>
+
+          <div class="filter-row">
+            <div class="pill-group" id="category-pills">
+              <button class="pill active" data-category="all" data-i18n="cat_all">Todas</button>
+              <button class="pill" data-category="Trilha HSK 1">Trilha HSK 1</button>
+              <button class="pill" data-category="Comida & Café">Comida & Café</button>
+              <button class="pill" data-category="Dia a Dia">Dia a Dia</button>
+              <button class="pill" data-category="Viagem">Viagem</button>
+              <button class="pill" data-category="Vídeos Lentos">Vídeos Lentos</button>
+              <button class="pill" data-category="Desenhos & Histórias">Desenhos & Histórias</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="video-grid" id="video-grid"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 4 TONES & SOUNDS LAB VIEW ==================== -->
+    <section id="view-tones" class="view">
+      <div class="hero-compact">
+        <p class="eyebrow">LABORATÓRIO DE SONS · MANDARIM DO ZERO</p>
+        <h1 class="editorial-title-sm">Os 4 Tons e Sons do Pinyin. <span class="text-green">Clique em qualquer cartão para ouvir.</span></h1>
+        <p class="hero-subtitle">No mandarim, o tom muda o significado da palavra. Ouça com calma e repita em voz alta — não precisa decorar tudo de uma vez!</p>
+      </div>
+
+      <!-- Interactive 4 Tones Cards -->
+      <div class="tones-grid" id="tones-lab-cards">
+        <button type="button" class="tone-card tone-card-1" data-speak-zh="妈" data-rate="0.6">
+          <div class="tone-card-top">
+            <span class="tone-badge tone-1">1º Tom · Alto e reto</span>
+            <span class="tone-curve">─────</span>
+          </div>
+          <div class="tone-big-py tone-1">mā</div>
+          <div class="tone-big-hz">妈</div>
+          <div class="tone-meaning">Mãe</div>
+          <p class="tone-desc">Voz firme e alta, como segurar uma nota musical constante sem subir nem descer.</p>
+          <span class="tone-play-hint">🔊 Clique para ouvir</span>
+        </button>
+
+        <button type="button" class="tone-card tone-card-2" data-speak-zh="麻" data-rate="0.6">
+          <div class="tone-card-top">
+            <span class="tone-badge tone-2">2º Tom · Subindo</span>
+            <span class="tone-curve">╱</span>
+          </div>
+          <div class="tone-big-py tone-2">má</div>
+          <div class="tone-big-hz">麻</div>
+          <div class="tone-meaning">Formigando / Cânhamo</div>
+          <p class="tone-desc">Começa médio e sobe rápido até o agudo — igual quando perguntamos “Oi?” ou “Quê?”.</p>
+          <span class="tone-play-hint">🔊 Clique para ouvir</span>
+        </button>
+
+        <button type="button" class="tone-card tone-card-3" data-speak-zh="马" data-rate="0.6">
+          <div class="tone-card-top">
+            <span class="tone-badge tone-3">3º Tom · Grave (desce e sobe)</span>
+            <span class="tone-curve">╲╱</span>
+          </div>
+          <div class="tone-big-py tone-3">mǎ</div>
+          <div class="tone-big-hz">马</div>
+          <div class="tone-meaning">Cavalo</div>
+          <p class="tone-desc">Desce bem grave na garganta e sobe só um pouquinho no final (em frases, soa quase só grave).</p>
+          <span class="tone-play-hint">🔊 Clique para ouvir</span>
+        </button>
+
+        <button type="button" class="tone-card tone-card-4" data-speak-zh="骂" data-rate="0.6">
+          <div class="tone-card-top">
+            <span class="tone-badge tone-4">4º Tom · Caindo firme</span>
+            <span class="tone-curve">╲</span>
+          </div>
+          <div class="tone-big-py tone-4">mà</div>
+          <div class="tone-big-hz">骂</div>
+          <div class="tone-meaning">Brigar / Xingar</div>
+          <p class="tone-desc">Cai rápido e decidido do agudo para o grave — como dizer um “Não!” firme.</p>
+          <span class="tone-play-hint">🔊 Clique para ouvir</span>
+        </button>
+      </div>
+
+      <!-- Mini Tone Ear-Training Quiz -->
+      <div class="card tone-quiz-card">
+        <div class="tone-quiz-head">
+          <div>
+            <p class="eyebrow" style="margin-bottom:4px">TREINO RÁPIDO DE OUVIDO</p>
+            <h2 class="editorial-title-xs">Qual tom você ouviu?</h2>
+          </div>
+          <button type="button" class="btn-primary-pill btn-sm" id="btn-tone-quiz-play">🔊 Ouvir sílaba</button>
+        </div>
+        <div class="tone-quiz-options" id="tone-quiz-options">
+          <button type="button" class="tone-quiz-btn tone-1" data-tone-guess="1">1º Tom (ā)</button>
+          <button type="button" class="tone-quiz-btn tone-2" data-tone-guess="2">2º Tom (á)</button>
+          <button type="button" class="tone-quiz-btn tone-3" data-tone-guess="3">3º Tom (ǎ)</button>
+          <button type="button" class="tone-quiz-btn tone-4" data-tone-guess="4">4º Tom (à)</button>
+        </div>
+        <p class="tone-quiz-feedback" id="tone-quiz-feedback">Clique em "Ouvir sílaba" e tente adivinhar qual dos 4 tons tocou!</p>
+      </div>
+
+      <!-- Tricky Pinyin Sounds for Portuguese Speakers -->
+      <div class="card tricky-sounds-card">
+        <h2 class="editorial-title-xs" style="margin-bottom:6px">Sons do Pinyin que enganam quem fala português</h2>
+        <p style="color:var(--ink-muted);font-size:14px;margin:0 0 16px">Clique em qualquer exemplo para ouvir em mandarim devagar:</p>
+        <div class="tricky-grid">
+          <button type="button" class="tricky-item" data-speak-zh="谢谢" data-rate="0.6">
+            <div class="tricky-head"><strong>x</strong> → som de "ss/ch" sorrindo</div>
+            <div class="tricky-ex"><span class="tone-4">xiè</span> <span class="tone-5">xie</span> · 谢谢 (obrigado)</div>
+          </button>
+          <button type="button" class="tricky-item" data-speak-zh="请" data-rate="0.6">
+            <div class="tricky-head"><strong>q</strong> → "tch" com bastante ar</div>
+            <div class="tricky-ex"><span class="tone-3">qǐng</span> · 请 (por favor)</div>
+          </button>
+          <button type="button" class="tricky-item" data-speak-zh="叫" data-rate="0.6">
+            <div class="tricky-head"><strong>j</strong> → "dj/tch" suave sorrindo</div>
+            <div class="tricky-ex"><span class="tone-4">jiào</span> · 叫 (chamar-se)</div>
+          </button>
+          <button type="button" class="tricky-item" data-speak-zh="中国" data-rate="0.6">
+            <div class="tricky-head"><strong>zh</strong> → "dj" com a língua enrolada</div>
+            <div class="tricky-ex"><span class="tone-1">zhōng</span> <span class="tone-2">guó</span> · 中国 (China)</div>
+          </button>
+          <button type="button" class="tricky-item" data-speak-zh="吃" data-rate="0.6">
+            <div class="tricky-head"><strong>ch</strong> → "tch" com a língua enrolada + ar</div>
+            <div class="tricky-ex"><span class="tone-1">chī</span> · 吃 (comer)</div>
+          </button>
+          <button type="button" class="tricky-item" data-speak-zh="是" data-rate="0.6">
+            <div class="tricky-head"><strong>sh</strong> → "ch" com a língua enrolada</div>
+            <div class="tricky-ex"><span class="tone-4">shì</span> · 是 (ser)</div>
+          </button>
+          <button type="button" class="tricky-item" data-speak-zh="再见" data-rate="0.6">
+            <div class="tricky-head"><strong>z</strong> → "dz" bem curto</div>
+            <div class="tricky-ex"><span class="tone-4">zài</span> <span class="tone-4">jiàn</span> · 再见 (tchau)</div>
+          </button>
+          <button type="button" class="tricky-item" data-speak-zh="绿茶" data-rate="0.6">
+            <div class="tricky-head"><strong>ü</strong> → bico de "u" falando "i"</div>
+            <div class="tricky-ex"><span class="tone-4">lǜ</span> <span class="tone-2">chá</span> · 绿茶 (chá verde)</div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== STUDY / PRACTICE VIEW ==================== -->
+    <section id="view-study" class="view">
+      <div class="study-top-row no-print">
+        <button class="btn-back-pill" id="btn-back-explore">← <span data-i18n="back_home">Trilha HSK</span></button>
+        <div class="study-top-actions">
+          <button class="btn-outline-sm" id="btn-sound-toggle" title="Efeitos sonoros">🔊 <span data-i18n="sound_on">Som ligado</span></button>
+          <button class="btn-outline-sm" id="btn-edit-subtitles">✎ <span data-i18n="edit_subs">Editar lição</span></button>
+        </div>
+      </div>
+
+      <div class="study-header no-print">
+        <h1 class="study-title" id="study-video-title">Carregando...</h1>
+        <div class="study-meta" id="study-video-meta"></div>
+      </div>
+
+      <!-- Progress Bar -->
+      <div class="progress-row no-print">
+        <div class="progress-track">
+          <div class="progress-fill" id="study-progress-fill" style="width: 0%"></div>
+        </div>
+        <button class="btn-listen-through" id="btn-listen-through">
+          <span class="lt-icon">🎧</span>
+          <span data-i18n="listen_through">Ouvir lição inteira</span>
+        </button>
+        <span class="progress-counter" id="study-progress-counter">0 / 0</span>
+      </div>
+
+      <!-- Streamlined 3-Mode Selector for Chinese Beginners -->
+      <div class="mode-card card no-print" style="margin-bottom:14px">
+        <div class="mode-pills" id="mode-pills" role="radiogroup">
+          <button class="mode-pill active" data-mode="shadowing" data-tip="Ouça devagar, veja a tradução e pratique falando em voz alta.">
+            <span>🗣️ 1. Falar (Shadowing)</span>
+            <span class="free-local-tag">COMECE AQUI</span>
+          </button>
+          <button class="mode-pill" data-mode="arrange" data-tip="Ouça a frase e clique nos blocos (Hanzi + Pinyin) na ordem certa.">
+            <span>🧩 2. Montar Frase</span>
+          </button>
+          <button class="mode-pill" data-mode="common" data-tip="Quando se sentir pronta: digite o Pinyin sem acentos (ex: ni hao) para fixar.">
+            <span>⌨️ 3. Treinar Pinyin (Opcional)</span>
+          </button>
+        </div>
+        <button class="btn-skip-space hidden" id="btn-skip-space" title="Pular espaço automaticamente">✓ Pular espaço</button>
+      </div>
+
+      <!-- Unified Rounded Stage -->
+      <div class="video-stage-card no-print" id="video-stage-card">
+        <div class="media-wrapper" id="media-wrapper">
+          <div id="yt-player-host" class="media-slot"></div>
+          <div id="yt-click-shield" class="yt-click-shield hidden" title="Clique para Play / Pause">
+            <div class="yt-play-overlay-btn" id="yt-play-overlay-btn">▶</div>
+          </div>
+          <video id="local-video-el" class="media-slot hidden" playsinline></video>
+          <div id="tts-stage" class="tts-stage hidden">
+            <div class="tts-badge">ÁUDIO MANDARIM NATIVO · zh-CN</div>
+            <div class="tts-wave" id="tts-wave">
+              <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+            </div>
+            <p class="tts-hint" id="tts-status-text">Clique em "Só ouvir", "Devagar" ou "Ouvir e falar"</p>
+          </div>
+        </div>
+
+        <!-- Dark Subtitle / Practice Strip -->
+        <div class="subtitle-strip" id="subtitle-strip">
+          <span class="strip-wpm hidden" id="strip-wpm"></span>
+          <span class="strip-perfect-badge hidden" id="strip-perfect-badge">太棒了!</span>
+
+          <div class="strip-float-right">
+            <button class="btn-loop-icon active" id="btn-loop-toggle" title="Repetir frase automaticamente no vídeo (Esc para pausar)">↻</button>
+          </div>
+
+          <!-- Translation overlay (for Arrange / Pinyin modes) -->
+          <div class="strip-translation hidden" id="strip-translation"></div>
+
+          <!-- Listen-through banner -->
+          <div class="listen-through-banner hidden" id="listen-through-banner">
+            <p data-i18n="lt_banner">Ouvindo a lição inteira sem pausas — acostume o ouvido aos tons primeiro!</p>
+            <button class="btn-primary-pill btn-sm" id="btn-stop-listen-through" data-i18n="start_dictation">Voltar para a prática</button>
+          </div>
+
+          <!-- Ready prompt (hidden in shadowing) -->
+          <div class="strip-ready-prompt hidden" id="strip-ready-prompt">
+            Pressione <strong>Play</strong> (ou <kbd>Esc</kbd>) e digite o <strong>Pinyin</strong> (ex: <code>ni hao</code>).
+          </div>
+
+          <!-- Main Phrase Display (Hanzi + Colored Pinyin) -->
+          <div class="typing-area" id="typing-area" tabindex="0"></div>
+
+          <!-- Tap to Arrange Pills -->
+          <div class="arrange-pills hidden" id="arrange-pills"></div>
+
+          <!-- Shadowing Panel (Primary Beginner Speaking Mode) -->
+          <div class="shadowing-panel hidden" id="shadowing-panel">
+            <div class="shadow-translation-line" id="shadow-translation-line"></div>
+            <div class="shadowing-toggles">
+              <label class="shadow-check"><input type="checkbox" id="chk-shadow-trans" checked /> Mostrar tradução (PT-BR)</label>
+              <label class="shadow-check"><input type="checkbox" id="chk-shadow-hide" /> Só ouvido (ocultar legenda)</label>
+              <label class="shadow-check"><input type="checkbox" id="chk-shadow-repeat" /> Repetir até passar (75+)</label>
+            </div>
+            <div class="shadowing-controls">
+              <button type="button" class="btn-shadow-secondary" id="btn-shadow-listen-only" title="Ouvir a frase">🔊 Só ouvir</button>
+              <button type="button" class="btn-shadow-secondary" id="btn-shadow-slow" title="Ouvir bem devagar (0.55x)">🐢 Devagar</button>
+              <button type="button" class="btn-shadow-mic" id="btn-shadow-record">🎙 <span data-i18n="shadow_speak">Ouvir e falar</span></button>
+              <button type="button" class="btn-shadow-playback hidden" id="btn-shadow-play-mine">▶ Minha voz</button>
+              <button type="button" class="btn-shadow-done" id="btn-shadow-next" title="Marcar como praticada e ir para a próxima frase">✓ Próxima frase →</button>
+              <div class="score-ring-wrap hidden" id="shadow-score-wrap">
+                <div class="score-ring" id="shadow-score-ring">0</div>
+                <span class="score-label" id="shadow-pass-status">Score</span>
+              </div>
+            </div>
+            <div class="shadow-bars hidden" id="shadow-bars">
+              <div class="shadow-bar-col">
+                <div class="shadow-bar-head"><span>Pronúncia &amp; Tons</span><strong id="shadow-pron-val">0</strong></div>
+                <div class="shadow-bar-track"><div class="shadow-bar-fill" id="shadow-pron-fill" style="width:0%"></div></div>
+              </div>
+              <div class="shadow-bar-col">
+                <div class="shadow-bar-head"><span>Fluência</span><strong id="shadow-flu-val">0</strong></div>
+                <div class="shadow-bar-track"><div class="shadow-bar-fill" id="shadow-flu-fill" style="width:0%"></div></div>
+              </div>
+            </div>
+            <div class="shadow-word-tip hidden" id="shadow-word-tip"></div>
+            <div class="shadowing-heard" id="shadowing-heard"></div>
+          </div>
+
+          <!-- Gentle "stuck" helper bar (only in Pinyin typing mode) -->
+          <div class="stuck-helper-bar hidden" id="stuck-helper-bar">
+            <span data-i18n="stuck_msg">Se travar no Pinyin, tudo bem conferir a resposta</span>
+            <button type="button" class="btn-stuck-answer" id="btn-stuck-show-answer" data-i18n="show_answer_btn">Ver resposta</button>
+            <button type="button" class="hint-close" id="btn-close-stuck" aria-label="Fechar aviso">×</button>
+          </div>
+
+          <!-- Compact Shortcut Hint Bar -->
+          <div class="shortcut-hint-bar" id="shortcut-hint-bar">
+            <span><kbd>Esc</kbd> Ouvir / Pausar</span>
+            <span><kbd>←</kbd><kbd>→</kbd> Trocar frase</span>
+            <span>Clique em qualquer caractere para ouvir isolado</span>
+            <span class="hidden" id="hint-skip-space"></span>
+            <button class="hint-close" id="btn-close-hints" aria-label="Fechar dicas">×</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Compact Transport & Speed Bar -->
+      <div class="transport-bar card no-print">
+        <div class="transport-left">
+          <button class="btn-play-circle" id="btn-play-pause" aria-label="Play/Pause">▶</button>
+          <button class="btn-transport" id="btn-prev-line" title="Frase anterior (←)">⏮</button>
+          <button class="btn-transport" id="btn-next-line" title="Próxima frase (→)">⏭</button>
+          <button class="btn-transport hidden" id="btn-back-5s">-5s</button>
+          <button class="btn-transport hidden" id="btn-fwd-5s">+5s</button>
+          <button class="btn-transport hidden" id="btn-replay-line">↺</button>
+        </div>
+
+        <div class="transport-center">
+          <span class="time-label" id="time-current">0:00</span>
+          <input type="range" id="scrubber" class="green-slider" min="0" max="100" value="0" step="0.1" />
+          <span class="time-label" id="time-total">0:00</span>
+          <button class="btn-transport" id="btn-mute" title="Mudo">🔊</button>
+          <input type="range" id="volume-slider" class="green-slider volume-slider" min="0" max="100" value="100" />
+        </div>
+
+        <div class="transport-right">
+          <button class="btn-aid" id="btn-hold-answer" title="Ver resposta (Tab)">👁 <span data-i18n="aid_answer">Resposta</span></button>
+          <button class="btn-aid" id="btn-hold-translate" title="Ver tradução (Enter)">🌐 <span data-i18n="aid_translation">Tradução</span></button>
+          <div class="speed-wrap">
+            <button class="btn-speed" id="btn-speed">0.75x</button>
+            <div class="speed-popover hidden" id="speed-popover">
+              <button data-speed="0.5">0.5x</button>
+              <button data-speed="0.75" class="active">0.75x</button>
+              <button data-speed="1">1x</button>
+              <button data-speed="1.25">1.25x</button>
+            </div>
+          </div>
+          <button class="btn-transport" id="btn-fullscreen" title="Tela cheia">⛶</button>
+        </div>
+      </div>
+
+      <!-- Chinese Display Toggles Bar -->
+      <div class="chi-controls-bar card no-print">
+        <div class="chi-toggle-group">
+          <button type="button" class="btn-chi-toggle active" id="btn-toggle-hanzi">汉 Hanzi: ON</button>
+          <button type="button" class="btn-chi-toggle active" id="btn-toggle-pinyin">Pīn Pinyin: ON</button>
+          <button type="button" class="btn-chi-toggle active" id="btn-toggle-tone-colors">🎨 Tons coloridos: ON</button>
+          <button type="button" class="btn-chi-toggle" id="btn-toggle-require-tones" title="Para o modo Treinar Pinyin: exige o número do tom (1–4)">1–4 Exigir nº do tom: OFF</button>
+        </div>
+        <div class="tone-legend" id="tone-legend">
+          <span class="tone-1">1º mā</span>
+          <span class="tone-2">2º má</span>
+          <span class="tone-3">3º mǎ</span>
+          <span class="tone-4">4º mà</span>
+          <span class="tone-5">· neutro</span>
+        </div>
+      </div>
+
+      <!-- Lesson Phrases & Quick-Save Vocabulary Card -->
+      <div class="card lesson-phrases-card no-print">
+        <div class="lesson-phrases-head">
+          <div>
+            <p class="eyebrow" style="margin-bottom:2px">FRASES &amp; EXERCÍCIOS DESTA LIÇÃO</p>
+            <h2 class="editorial-title-xs">Clique para pular, ouvir, salvar ou fazer os exercícios</h2>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+            <button type="button" class="btn-primary-pill btn-sm" id="btn-lesson-exercises">✏️ Exercícios desta lição</button>
+            <span class="nb-progress-pill" id="lesson-phrases-count">0 frases</span>
+          </div>
+        </div>
+        <div class="lesson-phrases-list" id="lesson-phrases-list"></div>
+      </div>
+    </section>
+
+    <!-- ==================== WORDBOOK (FLASHCARDS SRS + OFFICIAL HSK 1 LIST) VIEW ==================== -->
+    <section id="view-wordbook" class="view">
+      <div class="section-header">
+        <div>
+          <p class="eyebrow">HSK 1 · VOCABULÁRIO &amp; FLASHCARDS SRS</p>
+          <h1 class="editorial-title-sm" data-i18n="wb_title">Vocabulário HSK 1</h1>
+        </div>
+        <div class="wb-header-actions" style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn-outline-sm active-subtab" id="btn-wb-tab-hsk1">📚 Lista Oficial HSK 1</button>
+          <button class="btn-outline-sm" id="btn-wb-tab-mine">🗂 Meus Flashcards SRS</button>
+          <button class="btn-outline-sm" id="btn-wb-tab-pdf">🖨 Criar PDF Imprimível</button>
+          <button class="btn-primary-pill" id="btn-start-review">▶ <span data-i18n="wb_start_review">Revisar flashcards</span></button>
+        </div>
+      </div>
+
+      <!-- Sub-panel A: Official HSK 1 Vocabulary Explorer -->
+      <div id="wb-panel-hsk1">
+        <div class="card explore-controls" style="margin-bottom:18px">
+          <div class="search-row">
+            <div class="search-input-wrap">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              <input type="text" id="hsk1-vocab-search" placeholder="Buscar por Hanzi, Pinyin ou português (ex: 谢谢, cha, café)..." />
+            </div>
+            <button type="button" class="btn-primary-pill btn-sm" id="btn-import-theme-srs">+ Adicionar tema aos Flashcards</button>
+          </div>
+          <div class="filter-row">
+            <div class="pill-group" id="hsk1-vocab-cats"></div>
+          </div>
+        </div>
+        <div class="hsk1-vocab-grid" id="hsk1-vocab-grid"></div>
+      </div>
+
+      <!-- Sub-panel B: My SRS Flashcards -->
+      <div id="wb-panel-mine" class="hidden">
+        <div class="card wb-add-card">
+          <input type="text" id="wb-new-word" placeholder="Adicionar palavra em chinês (ex: 你好, 谢谢, 咖啡)" />
+          <input type="text" id="wb-new-trans" placeholder="Tradução (opcional — traduz automático)" />
+          <button class="btn-primary-pill btn-sm" id="btn-wb-add">+ Salvar</button>
+        </div>
+
+        <div class="card wb-review-box hidden" id="wb-review-box">
+          <div class="wb-review-top">
+            <span id="wb-review-counter">1 / 5</span>
+            <button class="btn-outline-sm" id="btn-wb-close-review">Fechar revisão</button>
+          </div>
+          <div class="wb-review-word" id="wb-review-word">你好</div>
+          <div class="wb-review-pinyin" id="wb-review-pinyin">nǐ hǎo</div>
+          <button class="btn-outline-sm" id="btn-wb-speak">🔊 Ouvir pronúncia (zh-CN)</button>
+          <div class="wb-review-context" id="wb-review-context"></div>
+          <input type="text" id="wb-recall-input" class="wb-recall-input" placeholder="Tente lembrar em voz alta ou digite o significado antes de virar o cartão..." />
+          <div class="wb-review-answer hidden" id="wb-review-answer"></div>
+          <div class="wb-review-actions">
+            <button class="btn-primary-pill" id="btn-wb-show-ans">Mostrar tradução</button>
+            <div class="wb-rating-btns hidden" id="wb-rating-btns">
+              <button class="btn-rate-again" data-rate="again">Repetir</button>
+              <button class="btn-rate-good" data-rate="good">Bom</button>
+              <button class="btn-rate-easy" data-rate="easy">Fácil</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="wb-list" id="wb-list"></div>
+      </div>
+
+      <!-- Sub-panel C: Printable Customizable Flashcards PDF Studio -->
+      <div id="wb-panel-pdf" class="hidden">
+        <div class="pdf-studio-hero card">
+          <div>
+            <p class="eyebrow" style="margin-bottom:4px">CARTÕES DE MEMÓRIA · PDF IMPRIMÍVEL A4</p>
+            <h2 class="editorial-title-xs" style="margin-bottom:6px">Flashcards de chinês personalizadas</h2>
+            <p style="margin:0;font-size:14px;color:var(--ink-muted)">Escolha o vocabulário, personalize frente e verso, cores e linhas de corte, e gere o PDF A4 pronto para imprimir e cortar — 100% gratuito!</p>
+          </div>
+          <div class="pdf-live-preview">
+            <div class="pdf-prev-card" id="pdf-preview-front">
+              <span class="pdf-prev-kicker">LADO A · FRENTE</span>
+              <div class="pdf-prev-body" id="pdf-preview-front-body"></div>
+            </div>
+            <span class="pdf-prev-flip">⇅</span>
+            <div class="pdf-prev-card" id="pdf-preview-back">
+              <span class="pdf-prev-kicker">LADO B · VERSO</span>
+              <div class="pdf-prev-body" id="pdf-preview-back-body"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="pdf-config-grid">
+          <!-- 01. Vocabulary Source -->
+          <div class="card pdf-config-box">
+            <span class="grammar-tag">01 · ESCOLHA O VOCABULÁRIO</span>
+            <label class="pdf-label">Fonte dos cartões</label>
+            <select id="pdf-source-select" class="pdf-select">
+              <option value="hsk1-cat" selected>Por tema do HSK 1</option>
+              <option value="hsk1-all">Todo o HSK 1 (366 palavras)</option>
+              <option value="srs">Meus Flashcards SRS salvos</option>
+              <option value="custom">Minhas próprias palavras</option>
+            </select>
+
+            <div id="pdf-cat-wrap" style="margin-top:10px">
+              <label class="pdf-label">Tema HSK 1</label>
+              <select id="pdf-cat-select" class="pdf-select"></select>
+            </div>
+
+            <div id="pdf-custom-wrap" class="hidden" style="margin-top:10px">
+              <label class="pdf-label">Suas palavras (uma por linha: <code>Hanzi | Pinyin | Tradução</code>)</label>
+              <textarea id="pdf-custom-input" rows="5" class="pdf-textarea" placeholder="学 | xué | estudar&#10;你好 | nǐ hǎo | olá&#10;谢谢 | xiè xie | obrigado"></textarea>
+            </div>
+
+            <p class="pdf-count-note" id="pdf-card-count-note">0 cartões selecionados</p>
+          </div>
+
+          <!-- 02. Front & Back Content -->
+          <div class="card pdf-config-box">
+            <span class="grammar-tag">02 · ESCOLHA CADA LADO</span>
+            <div class="pdf-sides-cols">
+              <div>
+                <div class="pdf-label">Lado A (Frente)</div>
+                <label class="pdf-chk"><input type="checkbox" id="pdf-fa-hz" checked /> Hanzi (学)</label>
+                <label class="pdf-chk"><input type="checkbox" id="pdf-fa-py" /> Pinyin (xué)</label>
+                <label class="pdf-chk"><input type="checkbox" id="pdf-fa-pt" /> Significado</label>
+              </div>
+              <div>
+                <div class="pdf-label">Lado B (Verso)</div>
+                <label class="pdf-chk"><input type="checkbox" id="pdf-fb-hz" /> Hanzi (学)</label>
+                <label class="pdf-chk"><input type="checkbox" id="pdf-fb-py" checked /> Pinyin (xué)</label>
+                <label class="pdf-chk"><input type="checkbox" id="pdf-fb-pt" checked /> Significado</label>
+              </div>
+            </div>
+          </div>
+
+          <!-- 03. Typography, Colors & Print Options -->
+          <div class="card pdf-config-box">
+            <span class="grammar-tag">03 · DESIGN &amp; IMPRESSÃO A4</span>
+            <div class="pdf-color-row">
+              <label class="pdf-label">Cor Hanzi <input type="color" id="pdf-color-hz" value="#1a1a2e" /></label>
+              <label class="pdf-label">Cor Pinyin <input type="color" id="pdf-color-py" value="#9e3324" /></label>
+              <label class="pdf-label">Tamanho
+                <select id="pdf-hz-size" class="pdf-select" style="width:auto;padding:4px 8px">
+                  <option value="34">Médio</option>
+                  <option value="44" selected>Grande</option>
+                  <option value="54">Extra</option>
+                </select>
+              </label>
+            </div>
+            <label class="pdf-chk" style="margin-top:8px"><input type="checkbox" id="pdf-opt-tone-colors" checked /> Pinyin colorido pelos 4 tons</label>
+            <label class="pdf-chk"><input type="checkbox" id="pdf-opt-badge" checked /> Mostrar selo "HSK 1" no cartão</label>
+            <label class="pdf-chk"><input type="checkbox" id="pdf-opt-cutlines" checked /> Ativar linhas pontilhadas de corte</label>
+            <label class="pdf-label" style="margin-top:8px">Formato na folha A4</label>
+            <select id="pdf-layout-mode" class="pdf-select">
+              <option value="fold" selected>Frente e verso lado a lado (dobrar e cortar — mais fácil!)</option>
+              <option value="duplex">Páginas separadas Frente / Verso (impressão frente-e-verso)</option>
+            </select>
+          </div>
+        </div>
+
+        <div style="display:flex;justify-content:flex-end;margin-top:16px">
+          <button type="button" class="btn-primary-pill" id="btn-generate-pdf">🖨 Gerar &amp; Salvar PDF A4</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== GRAMMAR HSK 1 VIEW ==================== -->
+    <section id="view-grammar" class="view">
+      <div class="hero-compact">
+        <p class="eyebrow">GRAMÁTICA HSK 1 EM PORTUGUÊS · 171 NOTAS</p>
+        <h1 class="editorial-title-sm">Estruturas essenciais do mandarim. <span class="text-green">Simples, visuais e com áudio.</span></h1>
+        <p class="hero-subtitle">Sem jargão complicado: pesquise qualquer partícula ou palavra HSK 1 para ver a fórmula visual e exemplos clicáveis com áudio nativo.</p>
+      </div>
+      <div class="card explore-controls" style="margin-bottom:18px">
+        <div class="search-row">
+          <div class="search-input-wrap">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <input type="text" id="hsk1-grammar-search" placeholder="Buscar nas 171 notas (ex: 是, 吗, 很, negação, tempo, classificador)..." />
+          </div>
+          <span class="nb-progress-pill" id="hsk1-grammar-shown-count">171 notas</span>
+        </div>
+        <div class="filter-row">
+          <div class="pill-group" id="hsk1-grammar-tags"></div>
+        </div>
+      </div>
+      <div class="grammar-grid" id="hsk1-grammar-grid"></div>
+    </section>
+
+    <!-- ==================== HSK 1 EXAM SIMULATOR VIEW (HSK Simulator PDF Layout) ==================== -->
+    <section id="view-exam" class="view">
+      <div id="exam-home-panel">
+        <header class="nv-hero">
+          <div class="nv-hero-main">
+            <span class="exam-gold-pill">HSK 1 · SIMULADOR DO EXAME OFICIAL 3.0</span>
+            <h1 class="nv-title" style="margin-top:10px">Simulados de exame HSK1</h1>
+            <p class="nv-desc" style="font-style:italic;margin-bottom:16px">
+              Formato oficial HSK 3.0 · Compreensão auditiva e leitura · Cronômetro · Avaliação automática
+            </p>
+            <div class="nv-stats">
+              <div class="nv-stat-item">
+                <span class="nv-stat-num">40</span>
+                <span class="nv-stat-label">MODELOS</span>
+              </div>
+              <div class="nv-stat-item">
+                <span class="nv-stat-num">0–200</span>
+                <span class="nv-stat-label">ESCALA OFICIAL</span>
+              </div>
+              <div style="display:flex;align-items:center;margin-left:auto">
+                <button type="button" class="btn-primary-pill btn-sm" id="btn-start-random-exam-top">🎲 Simulado Aleatório</button>
+              </div>
+            </div>
+          </div>
+          <div class="nv-deco" aria-hidden="true" style="font-family:var(--font-zh)">考</div>
+        </header>
+
+        <!-- 3 Difficulty Legend Cards (INICIAL / OFICIAL / HARD) -->
+        <div class="exam-tiers-grid">
+          <div class="exam-tier-card">
+            <div class="tier-flames tier-inicial">🔥🔥<span class="flame-off">🔥</span></div>
+            <div class="tier-title">INICIAL</div>
+            <p>Para aquecer. Um pouco mais simples que o exame real, ideal para conhecer como são os exames (Simulados 1–5).</p>
+          </div>
+          <div class="exam-tier-card">
+            <div class="tier-flames tier-oficial">🔥🔥🔥</div>
+            <div class="tier-title">OFICIAL</div>
+            <p>Mesmo nível de dificuldade do exame real. É assim que vai ser no dia do exame (Simulados 6–15).</p>
+          </div>
+          <div class="exam-tier-card">
+            <div class="tier-flames tier-hard">🔥🔥🔥</div>
+            <div class="tier-title">HARD</div>
+            <p>Mais exigente que o real, para ir sobrando de preparação no dia do exame (Simulados 16–20).</p>
+          </div>
+        </div>
+
+        <!-- Gold Left-Border Format Note -->
+        <div class="wd-grammar-callout" style="margin-bottom:22px;font-size:14px">
+          <p>Alguns centros ainda realizam exames no <strong>formato 2.0</strong>, enquanto outros já passaram para o novo <strong>formato 3.0</strong>. Você pode treinar livremente com todos os 40 modelos abaixo (todos 100% liberados localmente!).</p>
+        </div>
+
+        <!-- Format Filter Pills -->
+        <div class="filter-row" style="margin-bottom:16px">
+          <div class="pill-group" id="exam-format-pills">
+            <button class="pill active" data-efmt="all">Todos os 40 modelos (2.0 + 3.0)</button>
+            <button class="pill" data-efmt="3.0">Formato 3.0 (20 modelos)</button>
+            <button class="pill" data-efmt="2.0">Formato 2.0 (20 modelos)</button>
+          </div>
+        </div>
+
+        <div id="exam-models-grid"></div>
+      </div>
+
+      <div id="exam-runner-panel" class="hidden">
+        <div class="study-top-row">
+          <button type="button" class="btn-back-pill" id="btn-exam-back">← Voltar aos simulados</button>
+          <div style="display:flex;align-items:center;gap:10px">
+            <span class="nb-progress-pill" id="exam-timer-pill" style="font-family:var(--font-mono)">⏱ 00:00</span>
+            <span class="nb-progress-pill" id="exam-q-counter">Questão 1 / 12</span>
+          </div>
+        </div>
+        <div class="card exam-card" id="exam-card">
+          <div class="exam-section-badge" id="exam-section-badge">PARTE 1 · AUDIÇÃO</div>
+          <h2 class="exam-q-prompt" id="exam-q-prompt"></h2>
+          <div id="exam-audio-box" class="exam-audio-box hidden">
+            <button type="button" class="btn-primary-pill" id="btn-exam-play-audio">🔊 Ouvir áudio em mandarim</button>
+            <button type="button" class="btn-outline-sm" id="btn-exam-play-slow">🐢 Ouvir devagar</button>
+          </div>
+          <div id="exam-reading-box" class="exam-reading-box hidden">
+            <div class="exam-reading-zh" id="exam-reading-zh"></div>
+            <div class="exam-reading-py" id="exam-reading-py"></div>
+          </div>
+          <div class="exam-options" id="exam-options"></div>
+          <div class="exam-explain hidden" id="exam-explain"></div>
+          <div class="exam-nav-row">
+            <button type="button" class="btn-primary-pill hidden" id="btn-exam-next">Próxima questão →</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="exam-result-panel" class="hidden">
+        <div class="card exam-result-card">
+          <p class="eyebrow">RESULTADO DO SIMULADO HSK 1</p>
+          <div class="exam-score-big" id="exam-score-big">0 / 200</div>
+          <div class="exam-pass-badge" id="exam-pass-badge">Aprovado!</div>
+          <div class="exam-breakdown" id="exam-breakdown"></div>
+          <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:18px 0">
+            <button type="button" class="btn-outline-sm" id="btn-exam-retry">↻ Refazer este simulado</button>
+            <button type="button" class="btn-primary-pill" id="btn-exam-list-back">Escolher outro simulado</button>
+          </div>
+          <div class="exam-review-list" id="exam-review-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 6-MODE QUIZZES HUB VIEW ==================== -->
+    <section id="view-quizzes" class="view">
+      <div id="quiz-home-panel">
+        <div class="hero-compact">
+          <p class="eyebrow">CENTRAL DE QUIZZES · HSK 1</p>
+          <h1 class="editorial-title-sm">6 modos de quiz para fixar <span class="text-green">vocabulário, tons, escuta e gramática.</span></h1>
+          <p class="hero-subtitle">Cada erro é salvo automaticamente no seu <strong>Quiz de Erros</strong> para você revisar até dominar.</p>
+        </div>
+        <div class="accesos-grid" id="quiz-modes-grid">
+          <button type="button" class="acceso-card" data-quiz-mode="standard">
+            <span class="grammar-tag">VOCABULÁRIO</span>
+            <div class="acceso-titulo">🎯 Quiz Padrão</div>
+            <div class="acceso-desc">Veja o Hanzi e o Pinyin e escolha o significado correto em português (10 questões).</div>
+            <span class="acceso-arrow">Começar quiz →</span>
+          </button>
+          <button type="button" class="acceso-card" data-quiz-mode="pinyin">
+            <span class="grammar-tag">LEITURA &amp; TONS</span>
+            <div class="acceso-titulo">🔤 Quiz de Pinyin</div>
+            <div class="acceso-desc">Veja o Hanzi (sem dica!) e escolha o Pinyin com os tons corretos (10 questões).</div>
+            <span class="acceso-arrow">Começar quiz →</span>
+          </button>
+          <button type="button" class="acceso-card" data-quiz-mode="listening">
+            <span class="grammar-tag">ÁUDIO MP3</span>
+            <div class="acceso-titulo">🎧 Quiz de Escuta</div>
+            <div class="acceso-desc">Ouça a pronúncia nativa zh-CN e identifique o Hanzi + tradução certa (10 questões).</div>
+            <span class="acceso-arrow">Começar quiz →</span>
+          </button>
+          <button type="button" class="acceso-card" data-quiz-mode="errors">
+            <span class="grammar-tag" id="quiz-errors-badge">0 ERROS SALVOS</span>
+            <div class="acceso-titulo">🔁 Quiz de Erros</div>
+            <div class="acceso-desc">Treine exatamente as palavras que você errou nos quizzes e simulados até acertar!</div>
+            <span class="acceso-arrow">Revisar erros →</span>
+          </button>
+          <button type="button" class="acceso-card" data-quiz-mode="srs">
+            <span class="grammar-tag">REVISÃO ESPAÇADA</span>
+            <div class="acceso-titulo">🧠 Quiz SRS</div>
+            <div class="acceso-desc">Quiz inteligente usando as palavras do seu Vocabulário SRS, atualizando seu domínio automaticamente.</div>
+            <span class="acceso-arrow">Treinar SRS →</span>
+          </button>
+          <button type="button" class="acceso-card" data-quiz-mode="grammar">
+            <span class="grammar-tag">ESTRUTURAS HSK 1</span>
+            <div class="acceso-titulo">📖 Quiz de Gramática</div>
+            <div class="acceso-desc">Complete lacunas com partículas e verbos essenciais (是, 吗, 不/没, 的, 个, 了, 吧...).</div>
+            <span class="acceso-arrow">Começar quiz →</span>
+          </button>
+        </div>
+      </div>
+
+      <div id="quiz-runner-panel" class="hidden">
+        <div class="study-top-row">
+          <button type="button" class="btn-back-pill" id="btn-quiz-back">← Voltar</button>
+          <span class="nb-progress-pill" id="quiz-q-counter">1 / 10</span>
+        </div>
+        <div class="card exam-card">
+          <div class="exam-section-badge" id="quiz-mode-badge">QUIZ PADRÃO</div>
+          <h2 class="exam-q-prompt" id="quiz-q-prompt"></h2>
+          <div id="quiz-audio-box" class="exam-audio-box hidden">
+            <button type="button" class="btn-primary-pill" id="btn-quiz-play-audio">🔊 Ouvir áudio em mandarim</button>
+            <button type="button" class="btn-outline-sm" id="btn-quiz-play-slow">🐢 Ouvir devagar</button>
+          </div>
+          <div id="quiz-display-box" class="exam-reading-box hidden">
+            <div class="exam-reading-zh" id="quiz-display-zh"></div>
+            <div class="exam-reading-py" id="quiz-display-py"></div>
+          </div>
+          <div class="exam-options" id="quiz-options"></div>
+          <div class="exam-explain hidden" id="quiz-explain"></div>
+          <div class="exam-nav-row">
+            <button type="button" class="btn-primary-pill hidden" id="btn-quiz-next">Próxima →</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="quiz-result-panel" class="hidden">
+        <div class="card exam-result-card">
+          <p class="eyebrow" id="quiz-res-title">RESULTADO DO QUIZ</p>
+          <div class="exam-score-big" id="quiz-res-score">0 / 10</div>
+          <div class="exam-pass-badge" id="quiz-res-badge">Ótimo trabalho!</div>
+          <p class="exam-breakdown" id="quiz-res-sub"></p>
+          <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:18px 0">
+            <button type="button" class="btn-outline-sm" id="btn-quiz-retry">↻ Fazer novamente</button>
+            <button type="button" class="btn-primary-pill" id="btn-quiz-home">Voltar aos Quizzes</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PROGRESS & STATISTICS + EXAM RESULTS VIEW ==================== -->
+    <section id="view-stats" class="view">
+      <div class="hero-compact">
+        <p class="eyebrow">PROGRESSO &amp; ESTATÍSTICAS · HSK 1</p>
+        <h1 class="editorial-title-sm">Seu avanço no mandarim e <span class="text-green">resultados de exame.</span></h1>
+      </div>
+
+      <div class="stats-kpi-grid" id="stats-kpi-grid"></div>
+
+      <div class="card" style="padding:22px;margin-bottom:20px">
+        <div class="lesson-phrases-head" style="margin-bottom:12px">
+          <div>
+            <p class="eyebrow" style="margin-bottom:2px">HISTÓRICO OFICIAL</p>
+            <h2 class="editorial-title-xs">Resultados de Exames HSK 1</h2>
+          </div>
+          <button type="button" class="btn-outline-sm" data-jump-route="exam">Fazer novo simulado →</button>
+        </div>
+        <div id="stats-exam-history"></div>
+      </div>
+
+      <div class="card" style="padding:22px">
+        <div class="lesson-phrases-head" style="margin-bottom:12px">
+          <div>
+            <p class="eyebrow" style="margin-bottom:2px">BANCO DE REVISÃO</p>
+            <h2 class="editorial-title-xs">Palavras para Reforçar (Quiz de Erros)</h2>
+          </div>
+          <button type="button" class="btn-primary-pill btn-sm" id="btn-stats-go-errors">🔁 Praticar Quiz de Erros</button>
+        </div>
+        <div class="vocab-muestra" id="stats-errors-list"></div>
+      </div>
+    </section>
+
+    <!-- ==================== FULL-PAGE EDITORIAL WORD DETAIL VIEW (HSK Simulator PDF Layout) ==================== -->
+    <section id="view-word-detail" class="view">
+      <div class="wd-page-wrap">
+        <!-- Breadcrumb -->
+        <nav class="nv-breadcrumb" aria-label="Breadcrumb">
+          <button type="button" class="bc-link" data-jump-route="explore">Kouyu</button>
+          <span class="bc-sep">›</span>
+          <button type="button" class="bc-link" data-jump-route="wordbook" data-wb-tab="hsk1">Vocabulário HSK 1</button>
+          <span class="bc-sep">›</span>
+          <span class="bc-current" id="wd-bc-word">大</span>
+        </nav>
+
+        <!-- Hero 2-column (Big Hanzi + Pinyin left | Category, Meaning, Audio right) -->
+        <header class="wd-page-hero">
+          <div class="wd-hero-left">
+            <div class="wd-hero-hz" id="wd-main-hz">大</div>
+            <div class="wd-hero-py" id="wd-main-py">dà</div>
+            <div class="wd-hero-lvl">HSK 1</div>
+          </div>
+          <div class="wd-hero-right">
+            <div class="wd-hero-cat" id="wd-cat-tag">ADJETIVOS</div>
+            <h1 class="wd-hero-title" id="wd-hero-title">大 — grande</h1>
+            <div class="wd-audio-row" style="justify-content:flex-start;margin-top:14px">
+              <button type="button" class="btn-outline-sm" id="btn-wd-speak">🔊 Normal</button>
+              <button type="button" class="btn-outline-sm" id="btn-wd-slow">🐢 Devagar</button>
+              <button type="button" class="btn-primary-pill btn-sm" id="btn-wd-save-srs">+ Salvar nos Flashcards</button>
+            </div>
+          </div>
+        </header>
+
+        <hr class="wd-divider" />
+
+        <!-- ORDEM DOS TRAÇOS (Clean wide card with HanziWriter) -->
+        <div class="nv-sec-label">Ordem dos traços &amp; Escrita</div>
+        <div class="card wd-stroke-card">
+          <div class="wd-writer-boxes" id="wd-writer-boxes"></div>
+          <div class="wd-writer-controls">
+            <button type="button" class="btn-primary-pill btn-sm" id="btn-wd-animate">▶ Animar traços</button>
+            <button type="button" class="btn-outline-sm" id="btn-wd-quiz">✍️ Praticar desenhando</button>
+            <button type="button" class="btn-outline-sm" id="btn-wd-outline">👁 Contorno: ON</button>
+          </div>
+          <p class="wd-writer-status" id="wd-writer-status">Clique em "▶ Animar traços" (loop) ou "✍️ Praticar desenhando" (anima uma vez e libera o desenho).</p>
+        </div>
+
+        <!-- FRASES DE EXEMPLO (Clean cards with ruby Hanzi + Pinyin + Italic PT + Ouvir frase) -->
+        <div class="nv-sec-label" style="margin-top:26px">Frases de exemplo</div>
+        <div class="wd-examples-stack" id="wd-examples-stack"></div>
+
+        <!-- NOTA GRAMATICAL (Gold left-border editorial callout box) -->
+        <div class="nv-sec-label" style="margin-top:26px">Nota gramatical</div>
+        <div class="wd-grammar-callout" id="wd-grammar-callout">
+          <p id="wd-grammar-note-text"></p>
+        </div>
+        <button type="button" class="btn-link-green" id="btn-wd-go-grammar" style="margin-top:6px">→ Ver Gramática HSK1</button>
+
+        <!-- MAIS PALAVRAS NA MESMA CATEGORIA -->
+        <div class="nv-sec-label" style="margin-top:28px" id="wd-related-label">Mais palavras em HSK1</div>
+        <div class="wd-related-row" id="wd-related-row"></div>
+
+        <!-- ANTERIOR / SEGUINTE Large Cards -->
+        <hr class="wd-divider" style="margin:28px 0 20px" />
+        <div class="wd-prev-next-grid">
+          <button type="button" class="wd-nav-card" id="btn-wd-prev">
+            <span class="wd-nav-kicker">← ANTERIOR</span>
+            <span class="wd-nav-hz" id="wd-prev-hz">—</span>
+            <span class="wd-nav-py" id="wd-prev-py"></span>
+          </button>
+          <button type="button" class="wd-nav-card wd-nav-card-right" id="btn-wd-next">
+            <span class="wd-nav-kicker">SEGUINTE →</span>
+            <span class="wd-nav-hz" id="wd-next-hz">—</span>
+            <span class="wd-nav-py" id="wd-next-py"></span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== METHOD & GUIDE VIEW ==================== -->
+    <section id="view-method" class="view">
+      <div class="hero-compact">
+        <p class="eyebrow">COMO ESTUDAR MANDARIM DO ZERO · Kouyu</p>
+        <h1 class="editorial-title-sm">Primeiro a voz e o ouvido. <span class="text-green">Depois a leitura e o Pinyin.</span></h1>
+        <p class="hero-subtitle">Diferente do inglês, no chinês o seu cérebro precisa primeiro se acostumar aos 4 tons e ao som das sílabas antes de tentar escrever.</p>
+      </div>
+
+      <div class="method-grid">
+        <article class="card method-card">
+          <span class="method-num">01</span>
+          <h3>Comece pelos 4 Tons</h3>
+          <p>Use a aba <strong>4 Tons &amp; Sons</strong> por 2 minutinhos antes das lições. Clique nos cartões para ouvir e imite a melodia da voz (alto, subindo, grave, caindo).</p>
+        </article>
+        <article class="card method-card">
+          <span class="method-num">02</span>
+          <h3>Fale em Voz Alta (Shadowing)</h3>
+          <p>Na Trilha <strong>HSK 1</strong>, clique em <strong>🐢 Devagar</strong>, depois em <strong>🎙 Ouvir e falar</strong>. Não se preocupe em tirar 100 no começo — o segredo é mexer a boca e repetir!</p>
+        </article>
+        <article class="card method-card">
+          <span class="method-num">03</span>
+          <h3>Clique em Qualquer Caractere</h3>
+          <p>Travou em uma sílaba? Clique direto no caractere na tela para ouvir <strong>só aquele som bem devagar</strong> e ler a dica de pronúncia em português.</p>
+        </article>
+        <article class="card method-card">
+          <span class="method-num">04</span>
+          <h3>Reconheça Hanzi Naturalmente</h3>
+          <p>Deixe <strong>Hanzi + Pinyin + Tons coloridos</strong> ligados. Sem perceber, você vai começar a reconhecer <code>你好</code>, <code>谢谢</code>, <code>我</code>, <code>是</code> só de ver todo dia!</p>
+        </article>
+        <article class="card method-card">
+          <span class="method-num">05</span>
+          <h3>Monte Frases Quando Quiser</h3>
+          <p>Quando já estiver falando a lição bem, teste o modo <strong>🧩 2. Montar Frase</strong> para treinar o ouvido sem precisar digitar nada.</p>
+        </article>
+        <article class="card method-card">
+          <span class="method-num">06</span>
+          <h3>Salve Frases no Vocabulário</h3>
+          <p>Abaixo de cada aula há a lista completa da lição com botão <strong>+ Salvar</strong>. Revise 5 minutos por dia nos flashcards com áudio <code>zh-CN</code>.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== MODAL: ADD VIDEO / LESSON ==================== -->
+  <div class="modal-backdrop hidden" id="modal-upload">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 class="editorial-title-xs">Adicionar aula ou vídeo de chinês</h2>
+        <button class="modal-close" id="btn-close-upload">×</button>
+      </div>
+
+      <div class="modal-tabs" id="upload-tabs">
+        <button class="tab-btn active" data-tab="tts">Criar Lição (zh-CN)</button>
+        <button class="tab-btn" data-tab="search">Buscar no YouTube</button>
+        <button class="tab-btn" data-tab="youtube">Colar Link</button>
+        <button class="tab-btn" data-tab="local">Arquivo Local</button>
+      </div>
+
+      <!-- Tab 0: Offline TTS Script (first for beginners!) -->
+      <form id="form-tts" class="upload-form">
+        <label>Título da lição</label>
+        <input type="text" id="tts-title" required placeholder="Ex: HSK 1 · Frases para viajar" />
+        <label>Frases em chinês (uma por linha — aceita só Hanzi, ou <code>Hanzi | Pinyin | Tradução</code>)</label>
+        <textarea id="tts-script" rows="6" required placeholder="你好！ | nǐ hǎo ! | Olá!&#10;我要一杯水。&#10;谢谢你！"></textarea>
+        <div class="form-row-2">
+          <div>
+            <label>Nível</label>
+            <select id="tts-level">
+              <option value="HSK 1" selected>HSK 1</option>
+              <option value="HSK 1-2">HSK 1–2</option>
+              <option value="HSK 2+">HSK 2+</option>
+            </select>
+          </div>
+          <div>
+            <label>Categoria</label>
+            <select id="tts-category">
+              <option value="Trilha HSK 1" selected>Trilha HSK 1</option>
+              <option value="Comida & Café">Comida & Café</option>
+              <option value="Dia a Dia">Dia a Dia</option>
+              <option value="Viagem">Viagem</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-error hidden" id="tts-error"></div>
+        <button type="submit" class="btn-primary-pill btn-full" id="btn-submit-tts">Criar lição com voz zh-CN</button>
+      </form>
+
+      <!-- Tab 1: Search YouTube -->
+      <div id="form-search" class="upload-form hidden">
+        <label>Pesquisar vídeos lentos, desenhos, HSK 1 em mandarim...</label>
+        <div class="yt-search-bar">
+          <input type="text" id="yt-search-input" placeholder="Ex: Slow Chinese HSK 1, Storytime in Chinese, Peppa Pig Mandarin..." />
+          <button type="button" class="btn-primary-pill btn-sm" id="btn-yt-search">Buscar</button>
+        </div>
+        <div class="form-row-2">
+          <div>
+            <label>Nível ao importar</label>
+            <select id="yt-search-level">
+              <option value="HSK 1" selected>HSK 1</option>
+              <option value="HSK 1-2">HSK 1–2</option>
+              <option value="HSK 2+">HSK 2+</option>
+            </select>
+          </div>
+          <div>
+            <label>Categoria ao importar</label>
+            <select id="yt-search-category">
+              <option value="Vídeos Lentos" selected>Vídeos Lentos</option>
+              <option value="Desenhos & Histórias">Desenhos & Histórias</option>
+              <option value="Trilha HSK 1">Trilha HSK 1</option>
+              <option value="Dia a Dia">Dia a Dia</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-error hidden" id="yt-search-error"></div>
+        <div class="yt-search-results" id="yt-search-results">
+          <p class="yt-search-placeholder">Digite um tema acima e clique em Buscar para importar vídeos em mandarim 🌿</p>
+        </div>
+      </div>
+
+      <!-- Tab 2: YouTube URL -->
+      <form id="form-youtube" class="upload-form hidden">
+        <label>Link ou ID do YouTube</label>
+        <input type="text" id="yt-url-input" required placeholder="https://www.youtube.com/watch?v=..." />
+        <div class="form-row-2">
+          <div>
+            <label>Nível</label>
+            <select id="yt-level">
+              <option value="HSK 1" selected>HSK 1</option>
+              <option value="HSK 1-2">HSK 1–2</option>
+              <option value="HSK 2+">HSK 2+</option>
+            </select>
+          </div>
+          <div>
+            <label>Categoria</label>
+            <select id="yt-category">
+              <option value="Vídeos Lentos" selected>Vídeos Lentos</option>
+              <option value="Desenhos & Histórias">Desenhos & Histórias</option>
+              <option value="Dia a Dia">Dia a Dia</option>
+            </select>
+          </div>
+        </div>
+        <label>Título personalizado (opcional)</label>
+        <input type="text" id="yt-title-input" placeholder="Deixe vazio para usar o título do YouTube" />
+        <label>Legenda .SRT / .VTT manual (opcional)</label>
+        <textarea id="yt-srt-input" rows="3" placeholder="Opcional: cole aqui conteúdo .srt ou .vtt em chinês"></textarea>
+        <div class="form-error hidden" id="yt-error"></div>
+        <button type="submit" class="btn-primary-pill btn-full" id="btn-submit-yt">Importar do YouTube</button>
+      </form>
+
+      <!-- Tab 3: Local File -->
+      <form id="form-local" class="upload-form hidden">
+        <label>Título da aula</label>
+        <input type="text" id="local-title" required placeholder="Ex: C-Drama Ep 01 — Cena do Café" />
+        <label>Arquivo de vídeo ou áudio (.mp4, .webm, .mp3, .wav)</label>
+        <input type="file" id="local-media-file" accept="video/*,audio/*" required />
+        <label>Arquivo de legenda em chinês (.srt ou .vtt)</label>
+        <input type="file" id="local-srt-file" accept=".srt,.vtt,.txt" />
+        <textarea id="local-srt-text" rows="4" placeholder="Ou cole o conteúdo .srt / .vtt em chinês aqui..."></textarea>
+        <div class="form-row-2">
+          <div>
+            <label>Nível</label>
+            <select id="local-level">
+              <option value="HSK 1" selected>HSK 1</option>
+              <option value="HSK 1-2">HSK 1–2</option>
+              <option value="HSK 2+">HSK 2+</option>
+            </select>
+          </div>
+          <div>
+            <label>Categoria</label>
+            <select id="local-category">
+              <option value="Dia a Dia" selected>Dia a Dia</option>
+              <option value="Desenhos & Histórias">Desenhos & Histórias</option>
+              <option value="Comida & Café">Comida & Café</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-error hidden" id="local-error"></div>
+        <button type="submit" class="btn-primary-pill btn-full" id="btn-submit-local">Importar arquivo local</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: SUBTITLE EDITOR ==================== -->
+  <div class="modal-backdrop hidden" id="modal-sub-editor">
+    <div class="modal-card modal-wide">
+      <div class="modal-header">
+        <h2 class="editorial-title-xs">Editar frases da lição (Hanzi &amp; Pinyin)</h2>
+        <button class="modal-close" id="btn-close-sub-editor">×</button>
+      </div>
+      <div class="sub-editor-list" id="sub-editor-list"></div>
+      <div class="modal-footer-row">
+        <button class="btn-outline-sm" id="btn-sub-add-row">+ Adicionar frase</button>
+        <button class="btn-primary-pill btn-sm" id="btn-sub-save">Salvar alterações</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: LESSON SUMMARY ==================== -->
+  <div class="modal-backdrop hidden" id="modal-summary">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 class="editorial-title-xs">🎉 太棒了！Lição concluída!</h2>
+        <button class="modal-close" id="btn-close-summary">×</button>
+      </div>
+      <p id="summary-stats-line" class="summary-stats-line"></p>
+      <div class="summary-squares-wrap">
+        <p class="summary-sub">Seu progresso nesta lição:</p>
+        <div class="summary-squares" id="summary-squares"></div>
+      </div>
+      <div id="summary-missed-section">
+        <p class="summary-sub">Salvar caracteres/palavras para revisar nos flashcards:</p>
+        <div class="summary-words-list" id="summary-words-list"></div>
+      </div>
+      <div class="modal-footer-row" style="flex-wrap:wrap">
+        <button class="btn-outline-sm" id="btn-summary-restart">↻ Praticar de novo</button>
+        <button class="btn-outline-sm" id="btn-summary-save-words">+ Salvar selecionadas</button>
+        <button class="btn-primary-pill btn-sm" id="btn-summary-done">Voltar para a Trilha HSK</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast hidden" id="toast"></div>
+
+  <!-- HanziWriter (Official Stroke Order Animation & Interactive Drawing Practice) -->
+  <script src="https://cdn.jsdelivr.net/npm/hanzi-writer@3.5/dist/hanzi-writer.min.js"></script>
+  <!-- YouTube IFrame Player API -->
+  <script src="https://www.youtube.com/iframe_api"></script>
+  <script src="/static/app.js"></script>
+  <script src="/static/player.js"></script>
+  <script src="/static/study_tools.js"></script>
+  <script src="/static/hsk1_hub.js"></script>
+  <script src="/static/quizzes_stats.js"></script>
+  <script src="/static/flashcard_pdf.js"></script>
+</body>
+</html>
