@@ -1,6 +1,6 @@
 # 🌿 Kouyu (中文 STUDIO)
 
-Aplicativo web **100% local**, gratuito e sem dependências externas (apenas **Python 3 stdlib + SQLite + HTML/CSS/JS**) no mesmo molde do **Outloud**, adaptado especialmente para aprender **chinês mandarim do zero** — ouvindo, digitando em Pinyin, reconhecendo Hanzi e dominando os 4 tons com visual **Pastel Jade & Flor de Cerejeira**.
+Aplicativo web **100% local**, gratuito e sem dependências externas (apenas **Python 3 stdlib + SQLite + HTML/CSS/JS**) no mesmo molde do **Mimetic**, adaptado especialmente para aprender **chinês mandarim do zero** — ouvindo, digitando em Pinyin, reconhecendo Hanzi e dominando os 4 tons com visual **Pastel Jade & Flor de Cerejeira**.
 
 ---
 
@@ -17,7 +17,7 @@ Aplicativo web **100% local**, gratuito e sem dependências externas (apenas **P
     - `Pīn Pinyin: ON/OFF` — desligue o Pinyin mantendo o Hanzi ligado para treinar leitura de Hanzi!
     - `🎨 Tons coloridos: ON/OFF` — cores fixas para os 4 tons (`1º mā`, `2º má`, `3º mǎ`, `4º mà`, neutro).
     - `1–4 Exigir nº do tom: OFF/ON` — ative quando quiser treinar os tons digitando `ni3 hao3` (`5` ou `0` para tom neutro).
-- **Os 5 modos de estudo do Outloud adaptados para mandarim:**
+- **Os 5 modos de estudo do Mimetic adaptados para mandarim:**
   1. **Tap to Arrange:** monte a frase tocando nos blocos (Hanzi + Pinyin colorido) na ordem ouvida.
   2. **Common words** *(padrão, `0.75x`)*: digite em Pinyin as palavras essenciais do HSK 1 enquanto termos extras ficam visíveis.
   3. **Every word** *(`1x`)*: digitação completa sílaba por sílaba em Pinyin.
@@ -26,7 +26,7 @@ Aplicativo web **100% local**, gratuito e sem dependências externas (apenas **P
 - **Caderno de Ditado Progressivo (A4) & Vocabulário SRS (`zh-CN`):**
   - Caderno exibe pares Hanzi + Pinyin colorido, marcações em vermelho, marca-texto amarelo, anotações e impressão A4.
   - Flashcards com pronúncia `zh-CN`, Hanzi + Pinyin colorido e revisão espaçada.
-- **Porta dedicada (`8766`):** roda lado a lado com o Outloud (`8765`) sem conflito de porta!
+- **Porta dedicada (`8766`):** roda lado a lado com o Mimetic (`8765`) sem conflito de porta!
 
 ---
 
