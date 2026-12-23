@@ -25,7 +25,7 @@
 
 ## ✧ Recursos principais
 
-- **Catálogo "Do Zero" + HSK 1 + Vídeos reais do YouTube (16 aulas iniciais):**
+- **Catálogo HSK 1 + Vídeos reais do YouTube (16 aulas iniciais):**
   - **10 aulas guiadas offline (`zh-CN`)** na *Trilha Do Zero & HSK 1*: Os 4 Tons (`mā má mǎ mà`), Primeiras Saudações, Números e Idade, Apresentação Pessoal, Família, Pedindo Café e Chá, Restaurante Chinês, Compras e Preços, Horas e Rotina, Viagem e Direções — todas com **Hanzi + Pinyin com tons + tradução em PT-BR**.
   - **6 vídeos reais do YouTube** já verificados com legendas em chinês simplificado (*Slow Chinese Vlog HSK 1*, *Peppa Pig em Mandarim*, *Storytime in Chinese HSK 1–2*, *Minha Rotina Diária*).
   - **Busca direta no YouTube**, importação por link com legendas chinesas (`zh-Hans`/`zh-CN`/`zh`), upload de arquivos locais + `.srt`/`.vtt` e criador de aulas offline (aceita só Hanzi ou `Hanzi | Pinyin | Tradução`).
